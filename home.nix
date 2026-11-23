@@ -27,6 +27,18 @@ let
           zstd
         ];
     };
+  orca =
+    let
+      version = "1.4.271";
+    in
+    pkgs.appimageTools.wrapType2 {
+      pname = "orca";
+      inherit version;
+      src = pkgs.fetchurl {
+        url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
+        hash = "sha256-90L4F+x3Te3XO7SlSrT1fNBs5ZCRCsRB9o1uQ/gbpFg=";
+      };
+    };
   wallpaper = "${myConfigs}/img/nixos-1.png";
   # primary monitor; the dwl, niri and hyprland configs below all derive from this
   monitorOutput = "HDMI-A-1";
@@ -830,6 +842,8 @@ in
     worktrunk
     # vps
     hiddify
+    # agent IDE
+    orca
     # notes
     unstable.obsidian
     # screenshot / screen recording
