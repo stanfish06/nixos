@@ -414,6 +414,7 @@ in
       Environment = [
         "PATH=${config.home.profileDirectory}/bin:/run/current-system/sw/bin"
       ];
+      UnsetEnvironment = [ "QT_QPA_PLATFORMTHEME" ];
     };
     Install = {
       WantedBy = [ "wayland-session.target" ];
